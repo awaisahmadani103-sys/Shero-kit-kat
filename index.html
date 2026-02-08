@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title> shero Tic Tac Toe Final</title>
+    <style>
+        body{
+            background:#020617;
+            color:white;
+            font-family:Arial;
+            text-align:center;
+            padding-top:30px;
+        }
+        .board{
+            display:grid;
+            grid-template-columns:repeat(3,100px);
+            gap:10px;
+            justify-content:center;
+            margin:20px auto;
+        }
+        .cell{
+            width:100px;
+            height:100px;
+            background:#1e293b;
+            font-size:48px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            cursor:pointer;
+            border-radius:12px;
+        }
+        .cell:hover{background:#334155;}
+        .score{font-size:18px;margin:10px;}
+        button{
+            padding:10px 18px;
+            font-size:16px;
+            border-radius:10px;
+            border:none;
+            cursor:pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Awais ❌⭕ Tic Tac Toe</h1>
+<p id="status">Your Turn ❌</p>
+
+<div class="score">
+    Player ❌: <span id="pScore">0</span> |
+    Computer ⭕: <span id="cScore">0</span>
+</div>
+
+<div class="board">
+    <div class="cell" onclick="play(0)"></div>
+    <div class="cell" onclick="play(1)"></div>
+    <div class="cell" onclick="play(2)"></div>
+    <div class="cell" onclick="play(3)"></div>
+    <div class="cell" onclick="play(4)"></div>
+    <div class="cell" onclick="play(5)"></div>
+    <div class="cell" onclick="play(6)"></div>
+    <div class="cell" onclick="play(7)"></div>
+    <div class="cell" onclick="play(8)"></div>
+</div>
+
+<button onclick="reset()">Restart</button>
+
+<!-- 🔊 NEW SOUNDS -->
+<audio id="clickSound" src="click.mp3"></audio>
+<audio id="winSound" src="win.mp3"></audio>
+
+<script>
+let board=["","","","","","","","",""];
+let gameOver=false;
+let pScore=0,cScore=0;
+
+const status=document.getElementById("status");
+const cells=document.querySelectorAll(".cell");
+const clickSound=document.getElementById("clickSound");
+const winSound=document.getElementById("winSound");
+
+// volume (optional)
+clickSound.volume=0.4;
+winSound.volume=0.7;
+
+function play(i){
+    if(board[i]!==""||gameOver) return;
+
+    board[i]="❌";
+    cells[i].innerText="❌";
+    clickSound.play();
+
+    if(checkWin("❌")){
+        status.innerText="🎉 You Win!";
+        pScore++;
+        document.getElementById("pScore").innerText=pScore;
+        winSound.play();
+        gameOver=true;
+        return;
+    }
+
+    if(!board.includes("")){
+        status.innerText="🤝 Draw!";
+        gameOver=true;
+        return;
+    }
+
+    status.innerText="Computer Thinking 🤖";
+    setTimeout(computerMove,500);
+}
+
+function computerMove(){
+    let empty=board.map((v,i)=>v===""?i:null).filter(v=>v!==null);
+    let move=empty[Math.floor(Math.random()*empty.length)];
+
+    board[move]="⭕";
+    cells[move].innerText="⭕";
+    clickSound.play();
+
+    if(checkWin("⭕")){
+        status.innerText="💻 Computer Wins!";
+        cScore++;
+        document.getElementById("cScore").innerText=cScore;
+        winSound.play();
+        gameOver=true;
+        return;
+    }
+
+    if(!board.includes("")){
+        status.innerText="🤝 Draw!";
+        gameOver=true;
+        return;
+    }
+
+    status.innerText="Your Turn ❌";
+}
+
+function checkWin(p){
+    const wins=[
+        [0,1,2],[3,4,5],[6,7,8],
+        [0,3,6],[1,4,7],[2,5,8],
+        [0,4,8],[2,4,6]
+    ];
+    return wins.some(w=>w.every(i=>board[i]===p));
+}
+
+function reset(){
+    board=["","","","","","","","",""];
+    cells.forEach(c=>c.innerText="");
+    gameOver=false;
+    status.innerText="Your Turn ❌";
+}
+</script>
+
+</body>
+</html>
+ in Butta colony
+Created by Malik Shahmeer
